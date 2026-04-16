@@ -43,6 +43,29 @@
         android:layout_centerHorizontal="true"
         android:text="Profile Details"/>
 
+    <!-- VULNERABILITATE 4 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/button4"
+        android:layout_marginTop="20dp"
+        android:orientation="vertical">
+
+        <EditText
+            android:id="@+id/supportCodeInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter Support Code"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/supportButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Execute Support Action" />
+    </LinearLayout>
+
 <!--    android:layout_marginStart="150dp"-->
 <!--    android:layout_marginTop="110dp"-->
 <!--=======-->

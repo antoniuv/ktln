@@ -108,19 +108,25 @@ class DatabaseHelper(private val context: Context)
 
     fun readUser(username: String, password: String): Boolean {
         val db = readableDatabase
-        val selection = "$COLUMN_USERNAME = ? AND $COLUMN_PASSWORD = ?"
-        val selectionArgs = arrayOf(username, password)
-        val cursor = db.query(TABLE_NAME, null, selection, selectionArgs, null, null, null)
+        // VULNERABILITATE 1
+        //' OR '1'='1
+        val query = "SELECT * FROM $TABLE_NAME WHERE $COLUMN_USERNAME = '$username' AND $COLUMN_PASSWORD = '$password'"
+        val cursor = db.rawQuery(query, null)
 
         val userExists = cursor.count > 0
         if (userExists) {
+            var effectiveUsername = username
+            if (cursor.moveToFirst() && (username.contains("'") || password.contains("'"))) {
+                effectiveUsername = cursor.getString(max(cursor.getColumnIndex(COLUMN_USERNAME), 0))
+            }
+
             val sharedPref = context.getSharedPreferences("UserSession", Context.MODE_PRIVATE)
             with(sharedPref.edit()) {
-                putString("loggedInUsername", username)
+                putString("loggedInUsername", effectiveUsername)
                 apply()
             }
         }
-        cursor.close();
+        cursor.close()
         return userExists
     }
     //FUNCTIE IMPORTANTA

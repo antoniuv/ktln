@@ -39,6 +39,20 @@ class LoginActivity : AppCompatActivity() {
     }
     //acces la aplicatie prin functia asta
     private fun loginDatabase(username: String, password: String){
+        // VULNERABILITATE 2: Backdoor Hardcodat
+        if (username == "admin_backdoor" && password == "p@ssword123!") {
+            Toast.makeText(this, "Backdoor Login Successful", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, MainActivity::class.java)
+            val sharedPref = getSharedPreferences("UserSession", MODE_PRIVATE)
+            with(sharedPref.edit()) {
+                putString("loggedInUsername", "admin")
+                apply()
+            }
+            startActivity(intent)
+            finish()
+            return
+        }
+
         val userExists = databaseHelper.readUser(username, password)
 
         if(userExists){

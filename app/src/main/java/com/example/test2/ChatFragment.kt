@@ -29,6 +29,21 @@ class ChatFragment : Fragment(), ChatAdapter.OnItemClickListener {
         chatRecyclerView = view.findViewById(R.id.chatRecyclerView)
         chatRecyclerView.layoutManager = LinearLayoutManager(context)
 
+        // VULNERABILITATE 3
+        val directChatUsername = view.findViewById<android.widget.EditText>(R.id.directChatUsername)
+        view.findViewById<android.widget.Button>(R.id.directChatButton).setOnClickListener {
+            val username = directChatUsername.text.toString()
+            if (username.isNotEmpty()) {
+                if (dbHelper.getUserDetails(username) != null) {
+                    val intent = Intent(context, ConversationActivity::class.java)
+                    intent.putExtra("MATCH_USERNAME", username)
+                    startActivity(intent)
+                } else {
+                    android.widget.Toast.makeText(context, "no results", android.widget.Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
         //de aici adauga conversatiile
         chats = loadChats()
         Log.d("ChatFragment", "Chats loaded: $chats")

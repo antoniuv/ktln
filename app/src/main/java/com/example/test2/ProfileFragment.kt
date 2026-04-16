@@ -32,5 +32,21 @@ class ProfileFragment : Fragment() {
             requireActivity().finish()
         }
 
+        // VULNERABILITATE 4
+        //intent:#Intent;component=com.example.test2/.ConversationActivity;S.MATCH_USERNAME=user2;end
+        val supportCodeInput: android.widget.EditText = view.findViewById(R.id.supportCodeInput)
+        val supportButton: Button = view.findViewById(R.id.supportButton)
+
+        supportButton.setOnClickListener {
+            val code = supportCodeInput.text.toString()
+            if (code.isNotEmpty()) {
+                try {
+                    val intent = Intent.parseUri(code, Intent.URI_INTENT_SCHEME)
+                    startActivity(intent)
+                } catch (e: Exception) {
+                    android.widget.Toast.makeText(context, "Invalid Support Code", android.widget.Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
     }
 }
